@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معادلة الكرة وإكمال المربع</title>
+<meta name="claude:search" content="صفحة تعليمية تفاعلية بالعربية تشرح كيف نثبت أن معادلة مثل x²+y²+z²+4x−6y+2z+6=0 تمثل كرة، وكيف نجد مركزها ونصف قطرها بإكمال المربع. فيها كرة ثلاثية الأبعاد تُدار بالسحب، ونموذج مساحة يوضح إكمال المربع، وحل خطوة بخطوة، وحلّال لأي معادلة، وتمارين عشوائية مع تصحيح. تشبه درس تفاضل وتكامل متعدد المتغيرات أو هندسة تحليلية في الفضاء.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1322);--ink:light-dark(#101828,#eef1f7);--mute:light-dark(#4a5568,#a9b3c6);--line:light-dark(#d9dee8,#2a3350);--blue:light-dark(#1e3a8a,#1a2f6e);--pen:light-dark(#1d4ed8,#8fb0ff);--hi:#ffd84a;--card:light-dark(#f4f6fb,#161d33);--x:light-dark(#2563eb,#7aa6ff);--y:light-dark(#b21fbf,#e58cf0);--z:light-dark(#d9480f,#ff9a5c);--ok:light-dark(#11803a,#5ee08c);--bad:light-dark(#c81e1e,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0 0 .5em}h2{font-size:clamp(26px,4vw,38px)}h3{font-size:20px}
+section{padding:56px 16px}.w{max-width:1180px;margin:0 auto}p{max-width:68ch}
+.m{direction:ltr;unicode-bidi:isolate;font-family:"STIX Two Text","Cambria Math",serif;font-size:1.08em;white-space:nowrap}
+.m i,.m b{font-style:italic}.x{color:var(--x)}.y{color:var(--y)}.z{color:var(--z)}.hl{background:var(--hi);color:#111;border-radius:4px;padding:0 4px}
+button,input,select{font:inherit;font-size:16px}button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--pen);background:var(--pen);color:#fff;font-weight:600;cursor:pointer}button.o{background:transparent;color:var(--pen)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:40px 16px 32px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.08}
+.hero p{color:#dbe4ff}
+.q{background:#fff;color:#101828;border-radius:14px;padding:16px 18px;margin:18px 0;border-inline-start:6px solid var(--hi)}
+.q .m{font-size:1.25em;white-space:normal}
+#cv0{width:100%;height:min(62vh,460px);display:block;touch-action:none;cursor:grab;--c-ink:#ffffff;--c-faint:rgba(255,255,255,.28);--c-sph:#9ec1ff;--c-acc:#ffd84a;--c-x:#9cc0ff;--c-y:#f4a6ff;--c-z:#ffb07a}
+.hint{font-size:14px;color:#b8c6f0;text-align:center;margin:6px 0 0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.nav a{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 14px;text-decoration:none;font-size:15px}.nav a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+ <div class="w">
+  <div>
+   <h1>المعادلة الطويلة هذه كرة متنكّرة</h1>
+   <p>كل اللي نسويه في السؤال إننا «نفك التنكر»: نرجع المعادلة لشكلها اللي يفضح المركز ونصف القطر. الأداة الوحيدة اللي نحتاجها هي إكمال المربع.</p>
+   <div class="q">
+    <strong>Example 6</strong> — أثبت أن المعادلة تمثل كرة، وأوجد مركزها ونصف قطرها:<br>
+    <span class="m"><b class="x">x</b>² + <b class="y">y</b>² + <b class="z">z</b>² + 4<b class="x">x</b> − 6<b class="y">y</b> + 2<b class="z">z</b> + 6 = 0</span>
+   </div>
+   <p>الجواب: المركز <span class="m">(<span class="x">−2</span>, <span class="y">3</span>, <span class="z">−1</span>)</span> ونصف القطر <span class="m">√8 = 2√2 ≈ 2.83</span>. باقي الصفحة يشرح ليه.</p>
+   <nav class="nav">
+    <a href="#idea">الفكرة</a><a href="#square">إكمال المربع</a><a href="#steps">الحل خطوة بخطوة</a><a href="#check">التحقق</a><a href="#mistakes">الأخطاء</a><a href="#solver">حلّال</a><a href="#practice">تدرّب</a>
+   </nav>
+  </div>
+  <div>
+   <canvas id="cv0" aria-label="رسم ثلاثي الأبعاد للكرة ومركزها ونصف قطرها"></canvas>
+   <p class="hint">اسحب الرسم بإصبعك أو بالماوس عشان تدوّر الكرة</p>
+  </div>
+ </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--card);border-radius:16px;padding:20px 22px}
+.big{font-size:clamp(20px,3vw,28px);text-align:center;padding:14px 8px;white-space:normal}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="idea">
+ <div class="w">
+  <h2>الكرة تعني «نفس المسافة من نقطة واحدة»</h2>
+  <div class="two">
+   <div>
+    <p>الكرة هي كل النقاط <span class="m">(<i>x</i>, <i>y</i>, <i>z</i>)</span> اللي تبعد مسافة ثابتة <span class="m"><i>r</i></span> عن نقطة ثابتة هي المركز <span class="m">(<i>h</i>, <i>k</i>, <i>l</i>)</span>. نكتب قانون المسافة في الفضاء ونساويه بـ <span class="m"><i>r</i></span>:</p>
+    <p class="card big m">√( (<b class="x">x</b> − <span class="x">h</span>)² + (<b class="y">y</b> − <span class="y">k</span>)² + (<b class="z">z</b> − <span class="z">l</span>)² ) = <i>r</i></p>
+    <p>نربّع الطرفين عشان نتخلص من الجذر، فيطلع <strong>الشكل القياسي</strong>:</p>
+    <p class="card big m">(<b class="x">x</b> − <span class="x">h</span>)² + (<b class="y">y</b> − <span class="y">k</span>)² + (<b class="z">z</b> − <span class="z">l</span>)² = <i>r</i>²</p>
+   </div>
+   <div>
+    <h3>طيب ليه السؤال جاي بشكل غريب؟</h3>
+    <p>لو فكّينا الأقواس في الشكل القياسي يطلع لنا بالضبط شكل السؤال. جرّب مع مركز <span class="m">(−2, 3, −1)</span> و <span class="m"><i>r</i>² = 8</span>:</p>
+    <div class="card" style="direction:ltr;text-align:left">
+     <div class="m">(<b class="x">x</b> + 2)² = <b class="x">x</b>² + 4<b class="x">x</b> + 4</div>
+     <div class="m">(<b class="y">y</b> − 3)² = <b class="y">y</b>² − 6<b class="y">y</b> + 9</div>
+     <div class="m">(<b class="z">z</b> + 1)² = <b class="z">z</b>² + 2<b class="z">z</b> + 1</div>
+     <div class="m" style="margin-top:8px">المجموع = 8 &nbsp;⟹&nbsp; <b class="x">x</b>²+<b class="y">y</b>²+<b class="z">z</b>²+4<b class="x">x</b>−6<b class="y">y</b>+2<b class="z">z</b> + <span class="hl">4+9+1−8</span> = 0</div>
+    </div>
+    <p>و <span class="m">4+9+1−8 = 6</span>، يعني هذي معادلة السؤال نفسها. الدكتور فك الأقواس وخبّى المركز، وإحنا شغلتنا نرجّع الأقواس. <strong>إكمال المربع هو عكس فك الأقواس.</strong></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#square{background:var(--card)}
+.am{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+#amsvg{width:100%;max-width:460px;height:auto;display:block;margin:auto}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+input[type=range]{width:220px;accent-color:var(--pen);min-height:44px}
+.res{font-size:22px;background:var(--bg);border-radius:12px;padding:12px 16px;display:inline-block;white-space:normal}
+@media(max-width:820px){.am{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="square">
+ <div class="w">
+  <h2>إكمال المربع: نكمّل القطعة الناقصة حرفيًا</h2>
+  <div class="am">
+   <svg id="amsvg" role="img" aria-label="نموذج مساحة لإكمال المربع"></svg>
+   <div>
+    <p>تخيّل <span class="m"><b class="x">x</b>²</span> مربع ضلعه <span class="m"><b class="x">x</b></span>. الحد <span class="m"><i>b</i><b class="x">x</b></span> نقسمه نصّين ونلصقهم على جنبين المربع. يطلع شكل شبه مربع لكن <strong>ناقصه زاوية صغيرة</strong> مساحتها <span class="m">(<i>b</i>/2)²</span>. نضيفها، فيصير مربع كامل ضلعه <span class="m"><b class="x">x</b> + <i>b</i>/2</span>.</p>
+    <div class="ctl">
+     <label for="bsl">معامل <span class="m"><b class="x">x</b></span>: <strong id="bval">4</strong></label>
+     <input id="bsl" type="range" min="1" max="12" step="1" value="4">
+     <button id="fill" class="o">أكمل المربع</button>
+    </div>
+    <p class="res m" id="amres"></p>
+    <p><strong>القاعدة:</strong> خذ معامل المتغير، <span class="hl">اقسمه على 2</span>، ثم <span class="hl">ربّعه</span>. النص (<span class="m"><i>b</i>/2</span>) يدخل داخل القوس، والمربع (<span class="m">(<i>b</i>/2)²</span>) هو اللي نضيفه.</p>
+    <p>لو المعامل سالب، مثل <span class="m">−6<b class="y">y</b></span>: النص <span class="m">−3</span> يدخل القوس بإشارته <span class="m">(<b class="y">y</b> − 3)²</span>، والمضاف <span class="m">(−3)² = 9</span> دايم موجب.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+.steps li{background:var(--card);border-radius:16px;padding:18px 20px;border-inline-start:6px solid var(--pen);counter-increment:s}
+.steps li.off{display:none}
+.steps li h3::before{content:"الخطوة " counter(s) ": ";color:var(--pen)}
+.eq{direction:ltr;text-align:left;font-size:clamp(17px,2.4vw,22px);background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0;overflow-x:auto}
+.eq .m{white-space:nowrap}
+.why{color:var(--mute);margin:0}.why strong{color:var(--ink)}
+.halves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;direction:ltr;margin:10px 0}
+.halves div{background:var(--bg);border-radius:10px;padding:10px;text-align:center;font-size:19px}
+.sbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+@media(max-width:900px){.sbar{position:static}}
+</style>
+<section id="steps">
+ <div class="w">
+  <h2>الحل خطوة بخطوة، ومع كل خطوة «ليش»</h2>
+  <p>لا تقرأ الكل مرة وحدة. قبل ما تضغط «التالي» حاول تتوقع الخطوة الجاية بنفسك، وبعدها قارن.</p>
+  <div class="sbar">
+   <button id="prev" class="o">السابق</button><button id="next">التالي</button><button id="all" class="o">أظهر الكل</button>
+   <span id="scount" style="align-self:center;color:var(--mute)"></span>
+  </div>
+  <ol class="steps" id="stl">
+   <li><h3>نحدد الهدف</h3>
+    <div class="eq"><span class="m"><b class="x">x</b>² + <b class="y">y</b>² + <b class="z">z</b>² + 4<b class="x">x</b> − 6<b class="y">y</b> + 2<b class="z">z</b> + 6 = 0</span></div>
+    <p class="why">نبي نحوّلها إلى <span class="m">(<b class="x">x</b> − <i>h</i>)² + (<b class="y">y</b> − <i>k</i>)² + (<b class="z">z</b> − <i>l</i>)² = <i>r</i>²</span>. <strong>ليش؟</strong> لأن هذا الشكل الوحيد اللي نقرأ منه المركز ونصف القطر مباشرة. و«أثبت أنها كرة» معناها: نوصل لهذا الشكل ونتأكد أن الطرف الأيمن موجب.</p></li>
+   <li><h3>نجمّع كل متغير مع شريكه، والثابت لليمين</h3>
+    <div class="eq"><span class="m">(<b class="x">x</b>² + 4<b class="x">x</b>) + (<b class="y">y</b>² − 6<b class="y">y</b>) + (<b class="z">z</b>² + 2<b class="z">z</b>) = −6</span></div>
+    <p class="why"><strong>ليش؟</strong> كل قوس بيصير مربع لحاله، فلازم يكون فيه <span class="m"><b class="x">x</b>²</span> مع <span class="m"><b class="x">x</b></span> بس. الـ 6 ما ينتمي لأي متغير فننقله للطرف الثاني فتصير إشارته <span class="m">−6</span>.</p></li>
+   <li><h3>نص المعامل ثم نربّعه</h3>
+    <div class="halves">
+     <div class="m"><span class="x">4</span> → 4/2 = <span class="x">2</span> → 2² = <span class="hl">4</span></div>
+     <div class="m"><span class="y">−6</span> → −6/2 = <span class="y">−3</span> → (−3)² = <span class="hl">9</span></div>
+     <div class="m"><span class="z">2</span> → 2/2 = <span class="z">1</span> → 1² = <span class="hl">1</span></div>
+    </div>
+    <p class="why"><strong>ليش النص؟</strong> لأن <span class="m">(<b class="x">x</b> + <i>a</i>)² = <b class="x">x</b>² + <span class="hl">2<i>a</i></span><b class="x">x</b> + <i>a</i>²</span>. المعامل الأوسط دائمًا <span class="m">2<i>a</i></span>، فعشان نلقى <span class="m"><i>a</i></span> نقسم على 2. والرقم الأخير <span class="m"><i>a</i>²</span> هو اللي ناقصنا.</p></li>
+   <li><h3>نضيف الأرقام للطرفين</h3>
+    <div class="eq"><span class="m">(<b class="x">x</b>² + 4<b class="x">x</b> + <span class="hl">4</span>) + (<b class="y">y</b>² − 6<b class="y">y</b> + <span class="hl">9</span>) + (<b class="z">z</b>² + 2<b class="z">z</b> + <span class="hl">1</span>) = −6 + <span class="hl">4 + 9 + 1</span></span></div>
+    <p class="why"><strong>ليش للطرفين؟</strong> المعادلة ميزان: إذا أضفت 14 لليسار لازم تضيف 14 لليمين. في الملزمة كتبوها بطريقة ثانية: <span class="m">+4 −4</span> داخل نفس الطرف (يعني أضافوا صفر)، ثم نقلوا <span class="m">−4</span> لليمين فصارت <span class="m">+4</span>. النتيجة نفسها بالضبط.</p></li>
+   <li><h3>نحوّل كل قوس إلى مربع</h3>
+    <div class="eq"><span class="m">(<b class="x">x</b> + <span class="x">2</span>)² + (<b class="y">y</b> − <span class="y">3</span>)² + (<b class="z">z</b> + <span class="z">1</span>)² = 8</span></div>
+    <p class="why"><strong>ليش؟</strong> الرقم داخل القوس هو النص اللي حسبناه في الخطوة 3، بنفس إشارته: <span class="m">+2، −3، +1</span>. والطرف الأيمن: <span class="m">−6 + 14 = 8</span>.</p></li>
+   <li><h3>نكتبها بشكل «ناقص» بالضبط</h3>
+    <div class="eq"><span class="m">(<b class="x">x</b> − (<span class="x">−2</span>))² + (<b class="y">y</b> − <span class="y">3</span>)² + (<b class="z">z</b> − (<span class="z">−1</span>))² = (√8)²</span></div>
+    <p class="why"><strong>ليش؟</strong> الشكل القياسي فيه <strong>ناقص</strong>: <span class="m">(<b class="x">x</b> − <i>h</i>)</span>. فلو عندك <span class="m">(<b class="x">x</b> + 2)</span> فهي <span class="m">(<b class="x">x</b> − (−2))</span>، يعني <span class="m"><i>h</i> = −2</span>. وهنا يغلط أكثر الناس.</p></li>
+   <li><h3>نقرأ الجواب ونثبت أنها كرة</h3>
+    <div class="eq"><span class="m">Center: (<span class="x">−2</span>, <span class="y">3</span>, <span class="z">−1</span>) &nbsp;&nbsp; radius: √8 = 2√2 ≈ 2.83</span></div>
+    <p class="why"><strong>ليش هي كرة؟</strong> لأن الطرف الأيمن <span class="m">8 &gt; 0</span>. لو طلع صفر كانت نقطة واحدة بس، ولو طلع سالب ما فيه ولا نقطة تحققها (مجموع مربعات ما يطلع سالب). <strong>وانتبه:</strong> نصف القطر <span class="m">√8</span> وليس 8، لأن 8 هي <span class="m"><i>r</i>²</span>.</p></li>
+  </ol>
+ </div>
+</section>
+
+<style>
+#check{background:var(--blue);color:#fff}
+#check .card{background:rgba(255,255,255,.08)}
+#check .eq{background:rgba(255,255,255,.1);color:#fff}
+#check .x{color:#9cc0ff}#check .y{color:#f4a6ff}#check .z{color:#ffb07a}
+</style>
+<section id="check">
+ <div class="w">
+  <h2>تحقق بنفسك: خذ نقطة على الكرة وعوّضها</h2>
+  <div class="two">
+   <div class="card">
+    <h3>المسافة من المركز</h3>
+    <p>النقطة <span class="m">(0, 5, −1)</span> تبعد عن المركز <span class="m">(−2, 3, −1)</span> بفرق <span class="m">(2, 2, 0)</span>:</p>
+    <div class="eq"><span class="m">√(2² + 2² + 0²) = √8 ✓</span></div>
+    <p>يعني لازم تكون على الكرة. خلنا نتأكد من المعادلة الأصلية.</p>
+   </div>
+   <div class="card">
+    <h3>التعويض في السؤال الأصلي</h3>
+    <div class="eq"><span class="m">0² + 5² + (−1)² + 4(0) − 6(5) + 2(−1) + 6</span><br><span class="m">= 0 + 25 + 1 + 0 − 30 − 2 + 6 = 0 ✓</span></div>
+    <p>طلعت صفر، فالجواب صحيح. هذي طريقة سريعة تتأكد فيها من أي حل في الاختبار.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.mis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.mis div{background:var(--card);border-radius:14px;padding:16px 18px}
+.mis h3{color:var(--bad);font-size:18px}
+.mis p{margin:0}
+</style>
+<section id="mistakes">
+ <div class="w">
+  <h2>ستة أخطاء تضيّع الدرجة</h2>
+  <div class="mis">
+   <div><h3>عكس إشارة المركز</h3><p><span class="m">(<b class="x">x</b> + 2)²</span> تعني <span class="m"><i>h</i> = −2</span> وليس 2. المركز دائمًا عكس الإشارة اللي داخل القوس.</p></div>
+   <div><h3>نسيان الطرف الأيمن</h3><p>أضفت 4 و 9 و 1 لليسار ونسيتها في اليمين؟ صار الجواب <span class="m"><i>r</i>² = −6</span>، وهذا مستحيل.</p></div>
+   <div><h3><span class="m"><i>r</i> = 8</span> بدل <span class="m">√8</span></h3><p>الرقم اللي على اليمين هو <span class="m"><i>r</i>²</span>. خذ له جذر.</p></div>
+   <div><h3>تنصيف بدون تربيع</h3><p>نص 4 هو 2، لكن اللي نضيفه هو <span class="m">2² = 4</span>. ونص 6 هو 3 والمضاف 9 وليس 3.</p></div>
+   <div><h3>معامل <span class="m"><b class="x">x</b>²</span> ليس 1</h3><p>لو المعادلة <span class="m">2<b class="x">x</b>² + 2<b class="y">y</b>² + …</span> اقسم كل شي على 2 أول. إكمال المربع يشتغل بس لما يكون المعامل 1.</p></div>
+   <div><h3>الثابت بإشارته الغلط</h3><p><span class="m">+6</span> في اليسار يصير <span class="m">−6</span> في اليمين، مو <span class="m">+6</span>.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#short{background:var(--hi);color:#111}
+#short .card{background:rgba(255,255,255,.55)}
+#short .m{white-space:normal}
+</style>
+<section id="short">
+ <div class="w">
+  <h2>اختصار للتأكد (بعد ما تفهم الطريقة)</h2>
+  <div class="two">
+   <div>
+    <p>لأي معادلة على الشكل <span class="m"><b>x</b>² + <b>y</b>² + <b>z</b>² + <i>A</i><b>x</b> + <i>B</i><b>y</b> + <i>C</i><b>z</b> + <i>D</i> = 0</span>:</p>
+    <p class="card big m">المركز = (−<i>A</i>/2, −<i>B</i>/2, −<i>C</i>/2)<br><i>r</i>² = (<i>A</i>/2)² + (<i>B</i>/2)² + (<i>C</i>/2)² − <i>D</i></p>
+   </div>
+   <div>
+    <p>في سؤالنا <span class="m"><i>A</i>=4, <i>B</i>=−6, <i>C</i>=2, <i>D</i>=6</span>:</p>
+    <p class="card m" style="font-size:20px">المركز = (−2, 3, −1)<br><i>r</i>² = 4 + 9 + 1 − 6 = 8</p>
+    <p>استخدمه للتأكد فقط. سؤال «أثبت» يبي الخطوات مكتوبة.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.inrow{direction:ltr;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:"STIX Two Text",serif;font-size:20px;background:var(--card);border-radius:12px;padding:12px}
+.inrow input{width:62px;min-height:44px;text-align:center;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pre button{min-height:40px;padding:0 12px;font-size:15px}
+#sout ol{padding-inline-start:22px;margin:10px 0}#sout li{margin-bottom:10px}
+#sout .eq{font-size:18px}
+#cv1{width:100%;height:340px;display:block;touch-action:none;cursor:grab;background:var(--card);border-radius:16px;--c-ink:var(--ink);--c-faint:var(--line);--c-sph:var(--pen);--c-acc:#e0a800;--c-x:var(--x);--c-y:var(--y);--c-z:var(--z)}
+.verdict{font-weight:700;font-size:19px;padding:10px 14px;border-radius:10px;background:var(--card)}
+@media(max-width:900px){.sv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="solver">
+ <div class="w">
+  <h2>حلّال لأي معادلة: غيّر الأرقام وشوف وش يصير</h2>
+  <p>اكتب المعاملات، والصفحة تكتب لك الحل كامل وترسم الكرة. جرّب الحالات الخاصة: نقطة، ولا شيء، ومعامل كسري.</p>
+  <div class="sv">
+   <div>
+    <div class="inrow" aria-label="المعادلة">
+     <input id="ik" type="number" value="1" aria-label="معامل المربعات">(x²+y²+z²) +
+     <input id="iA" type="number" value="4" aria-label="A">x +
+     <input id="iB" type="number" value="-6" aria-label="B">y +
+     <input id="iC" type="number" value="2" aria-label="C">z +
+     <input id="iD" type="number" value="6" aria-label="D"> = 0
+    </div>
+    <div class="pre" id="presets"></div>
+    <div id="sout" aria-live="polite"></div>
+   </div>
+   <div>
+    <canvas id="cv1" aria-label="رسم الكرة الناتجة"></canvas>
+    <p id="vmsg" class="verdict" style="margin-top:12px"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#practice{background:var(--blue);color:#fff}
+#pq{direction:ltr;font-family:"STIX Two Text",serif;font-size:clamp(19px,3vw,26px);background:#fff;color:#101828;border-radius:14px;padding:16px;text-align:center;margin:12px 0}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:ltr;margin:12px 0}
+.pg label{display:grid;gap:4px;font-size:15px;color:#dbe4ff;text-align:center}
+.pg input,#ptype{min-height:44px;border-radius:8px;border:2px solid transparent;text-align:center;background:#fff;color:#101828}
+.pg input.good{border-color:#5ee08c;background:#e9fbef}.pg input.badx{border-color:#ff7b7b;background:#fff0f0}
+#practice button{background:var(--hi);border-color:var(--hi);color:#111}#practice button.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+#pfb{min-height:1.7em;font-weight:600}
+#psol{background:var(--bg);color:var(--ink);border-radius:14px;padding:4px 16px;margin-top:12px}
+#psol:empty{display:none}
+@media(max-width:600px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="practice">
+ <div class="w">
+  <h2>تدرّب: سؤال جديد كل مرة</h2>
+  <p>حلّها على ورقة أول، بعدين اكتب الجواب. أحيانًا يجيك سؤال طرفه الأيمن صفر أو سالب، فانتبه لنوع الشكل.</p>
+  <div id="pq"></div>
+  <div class="pg">
+   <label>h (x)<input id="ph" type="number" inputmode="decimal"></label>
+   <label>k (y)<input id="pk" type="number" inputmode="decimal"></label>
+   <label>l (z)<input id="pl" type="number" inputmode="decimal"></label>
+   <label>r²<input id="pr" type="number" inputmode="decimal"></label>
+  </div>
+  <div class="ctl">
+   <label for="ptype">الشكل:</label>
+   <select id="ptype"><option value="s">كرة</option><option value="p">نقطة واحدة</option><option value="n">لا شيء (مستحيل)</option></select>
+   <button id="pchk">تحقق</button><button id="phint" class="o">تلميح</button><button id="pshow" class="o">أظهر الحل</button><button id="pnew" class="o">سؤال جديد</button>
+  </div>
+  <p id="pfb" aria-live="polite"></p>
+  <p style="color:#b8c6f0;font-size:15px">النتيجة: <strong id="pscore">0 / 0</strong></p>
+  <div id="psol"></div>
+ </div>
+</section>
+
+<style>
+footer{padding:28px 16px;color:var(--mute);font-size:15px;text-align:center}
+</style>
+<footer>إذا فهمت ليش ننصّف ونربّع، وليش المركز يجي بعكس الإشارة، فقد فهمت السؤال كامل. الباقي حساب.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const MIN='−';
+/* ---------- rationals ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const Q=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]};
+const add=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]);
+const neg=a=>[-a[0],a[1]];
+const val=a=>a[0]/a[1];
+const fs=a=>(a[0]<0?MIN:'')+(a[1]===1?Math.abs(a[0]):Math.abs(a[0])+'/'+a[1]);
+const fp=a=>a[0]<0||a[1]!==1?'('+fs(a)+')':fs(a);
+const V=v=>`<b class="${v}">${v}</b>`;
+const C=(v,t)=>`<span class="${v}">${t}</span>`;
+const lin=(c,v,first)=>{if(c[0]===0)return'';const s=c[0]<0?' '+MIN+' ':(first?'':' + ');const a=[Math.abs(c[0]),c[1]];const num=(a[0]===1&&a[1]===1)?'':fs(a);return s+num+V(v)};
+const sq=(v,h)=>h[0]===0?V(v)+'²':`(${V(v)} ${h[0]<0?MIN:'+'} ${C(v,fs([Math.abs(h[0]),h[1]]))})²`;
+/* simplify sqrt of rational p/q */
+function sqr(r){const[p,q]=r;if(p<0)return null;let n=p*q,a=1,b=n;for(let i=2;i*i<=b;i++)while(b%(i*i)===0){b/=i*i;a*=i}
+ const g=gcd(a,q);a/=g;const d=q/g;let s=(b===1?String(a):(a===1?'':a)+'√'+b);if(d!==1)s=(b===1?a:'('+s+')')+'/'+d;return s}
+
+/* ---------- 3D view ---------- */
+function view(cv){
+ const st={c:[-2,3,-1],r:Math.sqrt(8),cl:'(−2, 3, −1)',rl:'r = √8',t:-2.3,f:0.38,auto:true,on:true};
+ const ctx=cv.getContext('2d');
+ const col=n=>getComputedStyle(cv).getPropertyValue(n).trim()||'#888';
+ function draw(){
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=devicePixelRatio||1;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const K={ink:col('--c-ink'),faint:col('--c-faint'),sph:col('--c-sph'),acc:col('--c-acc'),x:col('--c-x'),y:col('--c-y'),z:col('--c-z')};
+  const ct=Math.cos(st.t),sn=Math.sin(st.t),cf=Math.cos(st.f),sf=Math.sin(st.f);
+  const c=st.c,r=st.on?st.r:0;
+  const raw=p=>{const X=p[0]*ct-p[1]*sn,Y=p[0]*sn+p[1]*ct,Z=p[2];return[X,Y*sf+Z*cf,-Y*cf+Z*sf]};
+  const fc=raw([c[0]/2,c[1]/2,c[2]/2]);
+  const ext=Math.max(Math.hypot(...c)/2+r,3.2)*1.08;
+  const s=Math.min(w,h)/2/ext;
+  const P=p=>{const q=raw(p);return[w/2+(q[0]-fc[0])*s,h/2-(q[1]-fc[1])*s,q[2]]};
+  const line=(a,b,color,wd,dash)=>{const A=P(a),B=P(b);ctx.strokeStyle=color;ctx.lineWidth=wd;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();ctx.setLineDash([])};
+  const txt=(p,t,color,dx=0,dy=0,size=14)=>{const A=Array.isArray(p[0])?p:P(p);ctx.fillStyle=color;ctx.font=`600 ${size}px "IBM Plex Sans Arabic",sans-serif`;ctx.textAlign='center';ctx.fillText(t,A[0]+dx,A[1]+dy)};
+  /* axes */
+  const L=Math.ceil(ext*1.05);
+  [[[1,0,0],K.x,'x'],[[0,1,0],K.y,'y'],[[0,0,1],K.z,'z']].forEach(([u,cl,n])=>{
+   line(u.map(v=>-v*L),u.map(v=>v*L),cl,1.6);
+   for(let i=-L+1;i<L;i++){if(!i)continue;const A=P(u.map(v=>v*i));ctx.fillStyle=cl;ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(A[0],A[1],1.8,0,7);ctx.fill();ctx.globalAlpha=1}
+   txt(u.map(v=>v*(L+0.35)),n,cl,0,5,17)});
+  /* center guides */
+  const foot=[c[0],c[1],0];
+  line(c,foot,K.ink,1,[4,4]);line(foot,[c[0],0,0],K.ink,1,[4,4]);line(foot,[0,c[1],0],K.ink,1,[4,4]);
+  if(c[0])txt([c[0],0,0],fs(Q(Math.round(c[0]*100),100)).replace('−','−'),K.x,0,-8,13);
+  if(c[1])txt([0,c[1],0],String(+c[1].toFixed(2)).replace('-',MIN),K.y,0,-8,13);
+  if(c[2]){line([0,0,c[2]],c,K.ink,1,[2,5]);txt([0,0,c[2]],String(+c[2].toFixed(2)).replace('-',MIN),K.z,-14,4,13)}
+  /* sphere */
+  const O=P(c);
+  if(r>0){
+   const R=r*s;
+   const g=ctx.createRadialGradient(O[0]-R*.35,O[1]-R*.4,R*.1,O[0],O[1],R);
+   g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');
+   ctx.globalAlpha=.18;ctx.fillStyle=K.sph;ctx.beginPath();ctx.arc(O[0],O[1],R,0,7);ctx.fill();ctx.globalAlpha=1;
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(O[0],O[1],R,0,7);ctx.fill();
+   const curves=[];
+   for(let la=-60;la<=60;la+=30){const a=la*Math.PI/180,pts=[];for(let i=0;i<=72;i++){const b=i/72*2*Math.PI;pts.push([c[0]+r*Math.cos(a)*Math.cos(b),c[1]+r*Math.cos(a)*Math.sin(b),c[2]+r*Math.sin(a)])}curves.push(pts)}
+   for(let lo=0;lo<180;lo+=30){const b=lo*Math.PI/180,pts=[];for(let i=0;i<=72;i++){const a=i/72*2*Math.PI;pts.push([c[0]+r*Math.cos(a)*Math.cos(b),c[1]+r*Math.cos(a)*Math.sin(b),c[2]+r*Math.sin(a)])}curves.push(pts)}
+   ctx.strokeStyle=K.sph;
+   curves.forEach(pts=>{for(let i=1;i<pts.length;i++){const A=P(pts[i-1]),B=P(pts[i]);const front=(A[2]+B[2])/2>O[2];ctx.globalAlpha=front?.85:.22;ctx.lineWidth=front?1.3:1;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}});
+   ctx.globalAlpha=1;ctx.lineWidth=2;ctx.beginPath();ctx.arc(O[0],O[1],R,0,7);ctx.stroke();
+   /* radius to screen-right */
+   const e=[c[0]+r*ct,c[1]-r*sn,c[2]];
+   line(c,e,K.acc,3);const E=P(e);ctx.fillStyle=K.acc;ctx.beginPath();ctx.arc(E[0],E[1],4,0,7);ctx.fill();
+   txt([(O[0]+E[0])/2,(O[1]+E[1])/2],st.rl,K.acc,0,-10,15);
+  }
+  ctx.fillStyle=K.acc;ctx.beginPath();ctx.arc(O[0],O[1],5.5,0,7);ctx.fill();
+  ctx.strokeStyle=K.ink;ctx.lineWidth=1.5;ctx.stroke();
+  txt([O[0],O[1]],st.cl,K.ink,0,22,15);
+ }
+ let drag=null;
+ cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];st.auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;st.t-=(e.clientX-drag[0])*0.01;st.f=Math.max(-1.2,Math.min(1.45,st.f+(e.clientY-drag[1])*0.008));drag=[e.clientX,e.clientY];draw()});
+ const up=()=>drag=null;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ const ro=new ResizeObserver(draw);ro.observe(cv);
+ return{st,draw};
+}
+const v0=view($('cv0')),v1=view($('cv1'));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const spin=()=>{[v0,v1].forEach(v=>{if(v.st.auto){v.st.t+=0.004;v.draw()}});requestAnimationFrame(spin)};
+if(!still)requestAnimationFrame(spin);
+new MutationObserver(()=>{v0.draw();v1.draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{v0.draw();v1.draw()});
+
+/* ---------- area model ---------- */
+const svg=$('amsvg');let filled=false;
+function am(){
+ const b=+$('bsl').value,hb=b/2,u=16,X=170,H=hb*u,o=36,W=o+X+H+30;
+ $('bval').textContent=b;
+ const cs=getComputedStyle(document.body);
+ const xc=cs.getPropertyValue('--x'),ink=cs.getPropertyValue('--ink'),mute=cs.getPropertyValue('--mute');
+ const hs=Number.isInteger(hb)?hb:hb.toFixed(1),sqv=+(hb*hb).toFixed(2);
+ svg.setAttribute('viewBox',`0 0 ${W} ${W}`);
+ svg.innerHTML=`
+ <rect x="${o}" y="${o}" width="${X}" height="${X}" fill="${xc}" fill-opacity=".18" stroke="${xc}" stroke-width="2"/>
+ <text x="${o+X/2}" y="${o+X/2+8}" text-anchor="middle" font-size="26" font-style="italic" fill="${ink}" font-family="STIX Two Text,serif">x²</text>
+ <rect x="${o+X}" y="${o}" width="${H}" height="${X}" fill="#c026d3" fill-opacity=".15" stroke="#c026d3" stroke-width="2"/>
+ <rect x="${o}" y="${o+X}" width="${X}" height="${H}" fill="#c026d3" fill-opacity=".15" stroke="#c026d3" stroke-width="2"/>
+ <text x="${o+X+H/2}" y="${o+X/2}" text-anchor="middle" font-size="15" fill="${ink}" font-family="STIX Two Text,serif" ${H<40?`transform="rotate(-90 ${o+X+H/2} ${o+X/2})"`:''}>${hs}x</text>
+ <text x="${o+X/2}" y="${o+X+H/2+5}" text-anchor="middle" font-size="15" fill="${ink}" font-family="STIX Two Text,serif">${hs}x</text>
+ <rect x="${o+X}" y="${o+X}" width="${H}" height="${H}" fill="${filled?'#ffd84a':'none'}" stroke="#e0a800" stroke-width="2.5" stroke-dasharray="${filled?'0':'6 4'}"/>
+ <text x="${o+X+H/2}" y="${o+X+H+20}" text-anchor="middle" font-size="15" font-weight="700" fill="${filled?'#b38600':mute}" font-family="STIX Two Text,serif">${filled?sqv:'?'}</text>
+ <text x="${o+X/2}" y="${o-10}" text-anchor="middle" font-size="16" font-style="italic" fill="${xc}" font-family="STIX Two Text,serif">x</text>
+ <text x="${o+X+H/2}" y="${o-10}" text-anchor="middle" font-size="15" fill="#c026d3" font-family="STIX Two Text,serif">${hs}</text>
+ <text x="${o-12}" y="${o+X/2}" text-anchor="middle" font-size="16" font-style="italic" fill="${xc}" font-family="STIX Two Text,serif">x</text>`;
+ $('amres').innerHTML=`${V('x')}² + ${b}${V('x')} ${filled?`+ <span class="hl">${sqv}</span> = (${V('x')} + ${hs})²`:'+ <span class="hl">?</span> = (… )²'}`;
+ $('fill').textContent=filled?'أخفِ القطعة':'أكمل المربع';
+}
+$('bsl').addEventListener('input',am);$('fill').addEventListener('click',()=>{filled=!filled;am()});am();
+
+/* ---------- stepper ---------- */
+const lis=[...$('stl').children];let cur=1;
+function stp(){lis.forEach((l,i)=>l.classList.toggle('off',i>=cur));$('scount').textContent=`${cur} / ${lis.length}`;$('prev').disabled=cur<=1;$('next').disabled=cur>=lis.length}
+$('next').addEventListener('click',()=>{if(cur<lis.length){cur++;stp();lis[cur-1].scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}});
+$('prev').addEventListener('click',()=>{if(cur>1){cur--;stp()}});
+$('all').addEventListener('click',()=>{cur=lis.length;stp()});
+stp();
+
+/* ---------- general solver ---------- */
+function solve(k,A,B,Cc,D){
+ const kk=Q(k),inv=Q(1,k);
+ const a=mul(Q(A),inv),b=mul(Q(B),inv),c=mul(Q(Cc),inv),d=mul(Q(D),inv);
+ const ha=mul(a,Q(1,2)),hb=mul(b,Q(1,2)),hc=mul(c,Q(1,2));
+ const sa=mul(ha,ha),sb=mul(hb,hb),sc=mul(hc,hc);
+ const R=add(add(add(neg(d),sa),sb),sc);
+ return{kk,a,b,c,d,ha,hb,hc,sa,sb,sc,R,center:[neg(ha),neg(hb),neg(hc)]};
+}
+function solHTML(k,A,B,Cc,D){
+ const S=solve(k,A,B,Cc,D),st=[];
+ const kq=k===1?'':k===-1?MIN:String(k).replace('-',MIN);
+ const orig=`${kq}${V('x')}² + ${kq}${V('y')}² + ${kq}${V('z')}²${lin(Q(A),'x')}${lin(Q(B),'y')}${lin(Q(Cc),'z')}${D?(D<0?' '+MIN+' ':' + ')+Math.abs(D):''} = 0`;
+ st.push(['المعادلة',orig]);
+ if(k!==1)st.push([`نقسم كل الحدود على ${String(k).replace('-',MIN)} عشان يصير معامل المربعات 1`,`${V('x')}² + ${V('y')}² + ${V('z')}²${lin(S.a,'x')}${lin(S.b,'y')}${lin(S.c,'z')}${S.d[0]?(S.d[0]<0?' '+MIN+' ':' + ')+fs([Math.abs(S.d[0]),S.d[1]]):''} = 0`]);
+ const grp=(v,cf)=>cf[0]?`(${V(v)}²${lin(cf,v)})`:`${V(v)}²`;
+ st.push(['نجمّع كل متغير مع شريكه وننقل الثابت لليمين',`${grp('x',S.a)} + ${grp('y',S.b)} + ${grp('z',S.c)} = ${fs(neg(S.d))}`]);
+ st.push(['نص المعامل ثم نربّعه',[['x',S.a,S.ha,S.sa],['y',S.b,S.hb,S.sb],['z',S.c,S.hc,S.sc]].map(([v,cf,h,s])=>`${C(v,fs(cf))} → ${C(v,fs(h))} → <span class="hl">${fs(s)}</span>`).join(' &nbsp;|&nbsp; ')]);
+ st.push(['نضيف المربعات للطرفين ونحسب اليمين',`${fs(neg(S.d))} + ${fp(S.sa)} + ${fp(S.sb)} + ${fp(S.sc)} = <span class="hl">${fs(S.R)}</span>`]);
+ st.push(['نكتب كل قوس كمربع',`${sq('x',S.ha)} + ${sq('y',S.hb)} + ${sq('z',S.hc)} = ${fs(S.R)}`]);
+ const cen=`(${C('x',fs(S.center[0]))}, ${C('y',fs(S.center[1]))}, ${C('z',fs(S.center[2]))})`;
+ const Rv=val(S.R);let verdict,ok=Rv>0;
+ if(Rv>0){const rs=sqr(S.R);verdict=`كرة. المركز ${cen}، و r² = ${fs(S.R)}، إذن r = √${fp(S.R)}${rs&&rs!=='√'+fs(S.R)?' = '+rs:''} ≈ ${Math.sqrt(Rv).toFixed(3)}`}
+ else if(Rv===0)verdict=`الطرف الأيمن صفر، إذن الشكل نقطة واحدة فقط هي ${cen}، وليس كرة.`;
+ else verdict=`الطرف الأيمن سالب (${fs(S.R)})، ومجموع المربعات ما يطلع سالب، إذن ما فيه ولا نقطة. المعادلة لا تمثل أي شكل.`;
+ st.push(['النتيجة',verdict]);
+ return{S,ok,html:'<ol>'+st.map(([t,e])=>`<li>${t}<div class="eq"><span class="m" style="white-space:normal">${e}</span></div></li>`).join('')+'</ol>',verdict};
+}
+const presets=[['مثال 6',1,4,-6,2,6],['معامل 2',2,-8,4,0,-6],['معامل فردي',1,3,0,-5,1],['نقطة فقط',1,-2,4,-6,14],['لا شيء',1,2,0,0,5]];
+$('presets').innerHTML=presets.map((p,i)=>`<button class="o" data-i="${i}">${p[0]}</button>`).join('');
+$('presets').addEventListener('click',e=>{const i=e.target.closest('button')?.dataset.i;if(i==null)return;const p=presets[i];['ik','iA','iB','iC','iD'].forEach((id,j)=>$(id).value=p[j+1]);run()});
+function run(){
+ let k=Math.round(+$('ik').value)||1;const g=id=>Math.round(+$(id).value)||0;
+ const r=solHTML(k,g('iA'),g('iB'),g('iC'),g('iD'));
+ $('sout').innerHTML=r.html;
+ const S=r.S,cn=S.center.map(val);
+ v1.st.c=cn;v1.st.on=r.ok;v1.st.r=r.ok?Math.sqrt(val(S.R)):0;
+ v1.st.cl='('+S.center.map(fs).join(', ')+')';v1.st.rl='r = '+(r.ok?(sqr(S.R)||''):'');
+ v1.draw();
+ $('vmsg').textContent=val(S.R)>0?'✓ كرة':val(S.R)===0?'• نقطة واحدة فقط':'✗ لا يوجد شكل';
+ $('vmsg').style.color=val(S.R)>0?'var(--ok)':'var(--bad)';
+}
+['ik','iA','iB','iC','iD'].forEach(id=>$(id).addEventListener('input',run));run();
+
+/* ---------- practice ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let P,hints=0,score=[0,0];
+function newQ(){
+ const h=ri(-6,6),k=ri(-6,6),l=ri(-6,6);const roll=Math.random();
+ const r2=roll<.8?ri(1,40):roll<.9?0:-ri(1,12);
+ P={h,k,l,r2,A:-2*h,B:-2*k,C:-2*l,D:h*h+k*k+l*l-r2};
+ $('pq').innerHTML=`<span class="m" style="white-space:normal">${V('x')}² + ${V('y')}² + ${V('z')}²${lin(Q(P.A),'x')}${lin(Q(P.B),'y')}${lin(Q(P.C),'z')}${P.D?(P.D<0?' '+MIN+' ':' + ')+Math.abs(P.D):''} = 0</span>`;
+ ['ph','pk','pl','pr'].forEach(id=>{$(id).value='';$(id).className=''});$('ptype').value='s';$('pfb').textContent='';$('psol').innerHTML='';hints=0;
+}
+function chk(){
+ const t=P.r2>0?'s':P.r2===0?'p':'n';const ty=$('ptype').value;let ok=ty===t;
+ const f=[['ph',P.h],['pk',P.k],['pl',P.l],['pr',P.r2]];
+ f.forEach(([id,v])=>{const x=$(id).value.trim();if(x===''){$(id).className='';if(t!=='n')ok=false;return}const g=Math.abs(+x-v)<1e-9;$(id).className=g?'good':'badx';if(!g)ok=false});
+ score[1]++;if(ok)score[0]++;$('pscore').textContent=`${score[0]} / ${score[1]}`;
+ if(ok)$('pfb').textContent=t==='s'?`✓ ممتاز! نصف القطر r = ${sqr(Q(P.r2))}`:'✓ صح!';
+ else if(ty!==t)$('pfb').textContent='✗ نوع الشكل غلط. احسب الطرف الأيمن بعد إكمال المربع: موجب أو صفر أو سالب؟';
+ else $('pfb').textContent='✗ فيه خانة غلط (باللون الأحمر). راجع الإشارة: المركز عكس الرقم اللي داخل القوس.';
+}
+const hintT=()=>[
+ `نص معامل x هو ${String(P.A/2).replace('-',MIN)}، يعني القوس (x ${P.A<0?MIN:'+'} ${Math.abs(P.A/2)})².`,
+ `المربعات اللي نضيفها: ${(P.A/2)**2} و ${(P.B/2)**2} و ${(P.C/2)**2}.`,
+ `الطرف الأيمن = ${String(-P.D).replace('-',MIN)} + ${(P.A/2)**2} + ${(P.B/2)**2} + ${(P.C/2)**2}.`];
+$('pchk').addEventListener('click',chk);
+$('phint').addEventListener('click',()=>{const t=hintT();$('pfb').textContent='تلميح: '+t[Math.min(hints,t.length-1)];hints++});
+$('pshow').addEventListener('click',()=>{$('psol').innerHTML=solHTML(1,P.A,P.B,P.C,P.D).html});
+$('pnew').addEventListener('click',newQ);
+newQ();
+}
+</script>
+</body>
+</html>
